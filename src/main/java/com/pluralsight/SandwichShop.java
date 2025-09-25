@@ -38,6 +38,7 @@ public class SandwichShop {
         }
 
         float totalPrice = priceModifier * basePrice;
+
         System.out.printf("Your total price for a " + sandwichName + " sandwich is $%.2f", totalPrice);
 
     }
