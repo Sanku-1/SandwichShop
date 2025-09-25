@@ -9,6 +9,8 @@ public class SandwichShop {
         System.out.println("1. Regular: base price $5.45");
         System.out.println("2. Large: base price $8.95");
         char sandwichSelection = sandwichScanner.next().charAt(0);
+        System.out.println("Would you like your sandwich loaded? (yes/no)");
+        String sandwichLoaded = sandwichScanner.next();
         System.out.println("Please enter your age:");
         int ageProvided = sandwichScanner.nextInt();
         float priceModifier;
@@ -27,6 +29,18 @@ public class SandwichShop {
             System.out.println("Invalid selection");
         }
 
+        float loadedCost = 0;
+
+        if (sandwichLoaded.equalsIgnoreCase("yes")) {
+            if (sandwichSelection == '1') {
+                loadedCost = 1F;
+            }
+            else if (sandwichSelection == '2') {
+                loadedCost = 1.75F;
+            }
+        }
+
+
         if (ageProvided <= 17) {
             priceModifier = 0.9F;
         }
@@ -37,7 +51,7 @@ public class SandwichShop {
             priceModifier = 1.0F;
         }
 
-        float totalPrice = priceModifier * basePrice;
+        float totalPrice = priceModifier * (basePrice + loadedCost);
 
         System.out.printf("Your total price for a " + sandwichName + " sandwich is $%.2f", totalPrice);
 
